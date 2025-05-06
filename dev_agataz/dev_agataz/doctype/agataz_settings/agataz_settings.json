@@ -1,0 +1,95 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-04-30 23:52:07.560693",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "ceo",
+  "trader_name",
+  "column_break_cohc",
+  "finance_dept",
+  "invoicing_dept",
+  "remarks_section",
+  "remarks",
+  "reference_number_section",
+  "regerance_number_start",
+  "reference_count"
+ ],
+ "fields": [
+  {
+   "fieldname": "remarks_section",
+   "fieldtype": "Section Break",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "remarks",
+   "fieldtype": "Long Text",
+   "label": "Remarks"
+  },
+  {
+   "fieldname": "ceo",
+   "fieldtype": "Data",
+   "label": "CEO"
+  },
+  {
+   "fieldname": "trader_name",
+   "fieldtype": "Data",
+   "label": "Trader Name"
+  },
+  {
+   "fieldname": "column_break_cohc",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "finance_dept",
+   "fieldtype": "Data",
+   "label": "Finance Dept"
+  },
+  {
+   "fieldname": "invoicing_dept",
+   "fieldtype": "Data",
+   "label": "Invoicing Dept"
+  },
+  {
+   "fieldname": "reference_number_section",
+   "fieldtype": "Section Break",
+   "label": "Reference Number "
+  },
+  {
+   "fieldname": "regerance_number_start",
+   "fieldtype": "Int",
+   "label": "Regerance Number Start"
+  },
+  {
+   "fieldname": "reference_count",
+   "fieldtype": "Int",
+   "hidden": 1,
+   "label": "reference count "
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "issingle": 1,
+ "links": [],
+ "modified": "2025-05-06 22:52:09.010667",
+ "modified_by": "Administrator",
+ "module": "Dev Agataz",
+ "name": "Agataz Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

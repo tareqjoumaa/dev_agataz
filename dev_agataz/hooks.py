@@ -1,5 +1,5 @@
 app_name = "dev_agataz"
-app_title = "Dev Agataz"
+app_title = "Agataz"
 app_publisher = "	"
 app_description = "	"
 app_email = "dev-agataz@mail.com"
@@ -43,7 +43,13 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-# doctype_js = {"doctype" : "public/js/doctype.js"}
+doctype_js = {
+    "Request for Quotation": "public/js/request_for_quotation.js",
+    "Supplier Quotation": "public/js/supplier_quotation.js",
+    "Quotation": "public/js/quotation.js",
+    "Purchase Order": "public/js/purchase_order.js",
+    "Sales Order": "public/js/sales_order.js"
+    }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -137,13 +143,11 @@ app_license = "mit"
 # ---------------
 # Hook on document methods and events
 
-# doc_events = {
-# 	"*": {
-# 		"on_update": "method",
-# 		"on_cancel": "method",
-# 		"on_trash": "method"
-# 	}
-# }
+doc_events = {
+	"Sales Order": {
+		"validate": "dev_agataz.doc_event.agataz.check_from_item_category",
+	}
+}
 
 # Scheduled Tasks
 # ---------------

@@ -1,0 +1,232 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-04-29 00:27:21.620568",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "sales_order",
+  "reference_number",
+  "imo_number",
+  "vessel_name",
+  "port",
+  "column_break_xbif",
+  "creation_date",
+  "delivery_date",
+  "section_break_snpt",
+  "sales_order_items",
+  "order_total",
+  "supplier_section",
+  "purchase_orders",
+  "section_break_bvuz",
+  "purchase_order",
+  "purchase_total",
+  "summary_gross_profit_section",
+  "gross_profit",
+  "viscosity_section",
+  "fixed_cst",
+  "column_break_nnjy",
+  "supplied_cst",
+  "terms_of_payments_section",
+  "terms_of_payments",
+  "section_break_ajlr",
+  "trader_name",
+  "column_break_cbfx",
+  "invoicing_dept",
+  "column_break_aazq",
+  "finance_dept",
+  "column_break_cumn",
+  "ceo"
+ ],
+ "fields": [
+  {
+   "fieldname": "reference_number",
+   "fieldtype": "Data",
+   "label": "Reference Number"
+  },
+  {
+   "fieldname": "imo_number",
+   "fieldtype": "Link",
+   "label": "IMO Number",
+   "options": "Vessels"
+  },
+  {
+   "fieldname": "column_break_xbif",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "creation_date",
+   "fieldtype": "Date",
+   "label": "Creation Date"
+  },
+  {
+   "fieldname": "vessel_name",
+   "fieldtype": "Date",
+   "label": "Vessel Name"
+  },
+  {
+   "fieldname": "port",
+   "fieldtype": "Link",
+   "label": "Port",
+   "options": "Port"
+  },
+  {
+   "fieldname": "delivery_date",
+   "fieldtype": "Date",
+   "label": "Delivery Date"
+  },
+  {
+   "fieldname": "viscosity_section",
+   "fieldtype": "Section Break",
+   "label": "Viscosity"
+  },
+  {
+   "fieldname": "fixed_cst",
+   "fieldtype": "Data",
+   "label": "Fixed cSt"
+  },
+  {
+   "fieldname": "column_break_nnjy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "supplied_cst",
+   "fieldtype": "Data",
+   "label": "Supplied cSt"
+  },
+  {
+   "fieldname": "supplier_section",
+   "fieldtype": "Section Break",
+   "label": "Supplier"
+  },
+  {
+   "fieldname": "terms_of_payments_section",
+   "fieldtype": "Section Break",
+   "label": "Terms of Payments"
+  },
+  {
+   "fieldname": "terms_of_payments",
+   "fieldtype": "Link",
+   "label": "Terms of Payments",
+   "options": "Payment Terms Template"
+  },
+  {
+   "fieldname": "purchase_orders",
+   "fieldtype": "Table MultiSelect",
+   "label": "Purchase Orders",
+   "options": "multi purchase order"
+  },
+  {
+   "fieldname": "sales_order",
+   "fieldtype": "Table MultiSelect",
+   "label": "Sales Order",
+   "options": "multi sales order"
+  },
+  {
+   "fieldname": "section_break_snpt",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "sales_order",
+   "fieldname": "sales_order_items",
+   "fieldtype": "Table",
+   "label": "Sales Order Items",
+   "options": "sales order items summary"
+  },
+  {
+   "fieldname": "section_break_bvuz",
+   "fieldtype": "Section Break"
+  },
+  {
+   "depends_on": "purchase_orders",
+   "fieldname": "purchase_order",
+   "fieldtype": "Table",
+   "label": "Purchase Order",
+   "options": "purchase order items summary"
+  },
+  {
+   "fieldname": "order_total",
+   "fieldtype": "Currency",
+   "label": "Order Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_total",
+   "fieldtype": "Currency",
+   "label": "Purchase Total",
+   "read_only": 1
+  },
+  {
+   "fieldname": "summary_gross_profit_section",
+   "fieldtype": "Section Break",
+   "label": "Summary Gross Profit",
+   "read_only": 1
+  },
+  {
+   "fieldname": "gross_profit",
+   "fieldtype": "Currency",
+   "label": "gross Profit"
+  },
+  {
+   "fieldname": "section_break_ajlr",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "trader_name",
+   "fieldtype": "Data",
+   "label": "Trader Name"
+  },
+  {
+   "fieldname": "column_break_cbfx",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "invoicing_dept",
+   "fieldtype": "Data",
+   "label": "Invoicing Dept"
+  },
+  {
+   "fieldname": "column_break_aazq",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "finance_dept",
+   "fieldtype": "Data",
+   "label": "Finance Dept"
+  },
+  {
+   "fieldname": "column_break_cumn",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "ceo",
+   "fieldtype": "Data",
+   "label": "CEO"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-05-05 20:50:31.128285",
+ "modified_by": "Administrator",
+ "module": "Dev Agataz",
+ "name": "Sales Summary Deal",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

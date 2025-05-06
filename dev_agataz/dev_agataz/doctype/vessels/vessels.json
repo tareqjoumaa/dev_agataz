@@ -1,0 +1,64 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "field:imo_number",
+ "creation": "2025-04-26 14:02:29.131659",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "imo_number",
+  "vessel_name",
+  "flag",
+  "address"
+ ],
+ "fields": [
+  {
+   "fieldname": "imo_number",
+   "fieldtype": "Int",
+   "label": "IMO Number",
+   "unique": 1
+  },
+  {
+   "fieldname": "vessel_name",
+   "fieldtype": "Data",
+   "label": "Vessel Name"
+  },
+  {
+   "fieldname": "flag",
+   "fieldtype": "Link",
+   "label": "Flag",
+   "options": "Flag"
+  },
+  {
+   "fieldname": "address",
+   "fieldtype": "Data",
+   "label": "Address"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2025-04-26 14:08:14.956954",
+ "modified_by": "Administrator",
+ "module": "Dev Agataz",
+ "name": "Vessels",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
