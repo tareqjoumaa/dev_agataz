@@ -1,10 +1,26 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "format:{reference_number}-{###}",
  "creation": "2025-04-29 00:27:21.620568",
  "doctype": "DocType",
  "engine": "InnoDB",
  "field_order": [
+  "supplier_section",
+  "purchase_orders",
+  "section_break_bvuz",
+  "column_break_jvfi",
+  "purchase_order",
+  "purchase_order_due_date",
+  "purchase_order_terms",
+  "2_purchase_order",
+  "purchase_order_due_date2",
+  "purchase_order_terms2",
+  "3_purchase_order",
+  "purchase_order_due_date3",
+  "purchase_order_terms3",
+  "purchase_total",
+  "section_break_eqpu",
   "sales_order",
   "reference_number",
   "imo_number",
@@ -15,20 +31,17 @@
   "delivery_date",
   "section_break_snpt",
   "sales_order_items",
+  "sales_order_due_date",
+  "sales_order_terms",
   "order_total",
-  "supplier_section",
-  "purchase_orders",
-  "section_break_bvuz",
-  "purchase_order",
-  "purchase_total",
   "summary_gross_profit_section",
   "gross_profit",
+  "column_break_uuvz",
+  "percentage_profit",
   "viscosity_section",
   "fixed_cst",
   "column_break_nnjy",
   "supplied_cst",
-  "terms_of_payments_section",
-  "terms_of_payments",
   "section_break_ajlr",
   "trader_name",
   "column_break_cbfx",
@@ -42,6 +55,7 @@
   {
    "fieldname": "reference_number",
    "fieldtype": "Data",
+   "hidden": 1,
    "label": "Reference Number"
   },
   {
@@ -61,7 +75,7 @@
   },
   {
    "fieldname": "vessel_name",
-   "fieldtype": "Date",
+   "fieldtype": "Data",
    "label": "Vessel Name"
   },
   {
@@ -100,17 +114,6 @@
    "label": "Supplier"
   },
   {
-   "fieldname": "terms_of_payments_section",
-   "fieldtype": "Section Break",
-   "label": "Terms of Payments"
-  },
-  {
-   "fieldname": "terms_of_payments",
-   "fieldtype": "Link",
-   "label": "Terms of Payments",
-   "options": "Payment Terms Template"
-  },
-  {
    "fieldname": "purchase_orders",
    "fieldtype": "Table MultiSelect",
    "label": "Purchase Orders",
@@ -118,9 +121,9 @@
   },
   {
    "fieldname": "sales_order",
-   "fieldtype": "Table MultiSelect",
+   "fieldtype": "Link",
    "label": "Sales Order",
-   "options": "multi sales order"
+   "options": "Sales Order"
   },
   {
    "fieldname": "section_break_snpt",
@@ -131,7 +134,8 @@
    "fieldname": "sales_order_items",
    "fieldtype": "Table",
    "label": "Sales Order Items",
-   "options": "sales order items summary"
+   "options": "sales order items summary",
+   "read_only": 1
   },
   {
    "fieldname": "section_break_bvuz",
@@ -142,7 +146,8 @@
    "fieldname": "purchase_order",
    "fieldtype": "Table",
    "label": "Purchase Order",
-   "options": "purchase order items summary"
+   "options": "purchase order items summary",
+   "read_only": 1
   },
   {
    "fieldname": "order_total",
@@ -202,15 +207,103 @@
    "fieldname": "ceo",
    "fieldtype": "Data",
    "label": "CEO"
+  },
+  {
+   "fieldname": "section_break_eqpu",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "column_break_uuvz",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "percentage_profit",
+   "fieldtype": "Percent",
+   "label": "Percentage Profit",
+   "read_only": 1
+  },
+  {
+   "depends_on": "purchase_orders",
+   "fieldname": "column_break_jvfi",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "purchase_orders",
+   "fieldname": "2_purchase_order",
+   "fieldtype": "Table",
+   "label": "2 Purchase Order",
+   "options": "purchase order items summary 2",
+   "read_only": 1
+  },
+  {
+   "depends_on": "purchase_orders",
+   "fieldname": "3_purchase_order",
+   "fieldtype": "Table",
+   "label": "3 Purchase Order",
+   "options": "purchase order items summary 3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order_due_date",
+   "fieldtype": "Date",
+   "label": "Purchase Order Due Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order_due_date2",
+   "fieldtype": "Date",
+   "label": "Purchase Order Due Date 2",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order_due_date3",
+   "fieldtype": "Date",
+   "label": "Purchase Order Due Date 3",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_order_due_date",
+   "fieldtype": "Date",
+   "label": "Sales Order Due Date",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sales_order_terms",
+   "fieldtype": "Link",
+   "label": "Sales Order Terms",
+   "options": "Payment Term",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order_terms",
+   "fieldtype": "Link",
+   "label": "Purchase Order Terms",
+   "options": "Payment Term",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order_terms2",
+   "fieldtype": "Link",
+   "label": "Purchase Order Terms 2",
+   "options": "Payment Term",
+   "read_only": 1
+  },
+  {
+   "fieldname": "purchase_order_terms3",
+   "fieldtype": "Link",
+   "label": "Purchase Order Terms 3",
+   "options": "Payment Term",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2025-05-05 20:50:31.128285",
+ "modified": "2025-06-15 23:32:24.164771",
  "modified_by": "Administrator",
  "module": "Dev Agataz",
  "name": "Sales Summary Deal",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
@@ -226,6 +319,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

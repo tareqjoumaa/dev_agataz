@@ -48,7 +48,8 @@ doctype_js = {
     "Supplier Quotation": "public/js/supplier_quotation.js",
     "Quotation": "public/js/quotation.js",
     "Purchase Order": "public/js/purchase_order.js",
-    "Sales Order": "public/js/sales_order.js"
+    "Sales Order": "public/js/sales_order.js",
+    "Sales Invoice": "public/js/sales_invoice.js"
     }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
@@ -135,9 +136,9 @@ doctype_js = {
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
+override_doctype_class = {
+	"Opening Invoice Creation Tool": "dev_agataz.overrides.OpeningInvoiceCreationTool"
+}
 
 # Document Events
 # ---------------
@@ -146,7 +147,11 @@ doctype_js = {
 doc_events = {
 	"Sales Order": {
 		"validate": "dev_agataz.doc_event.agataz.check_from_item_category",
+	},
+    "Sales Invoice": {
+		"before_save": "dev_agataz.doc_event.agataz.add_vessel_info_in_sales_invoice",
 	}
+
 }
 
 # Scheduled Tasks

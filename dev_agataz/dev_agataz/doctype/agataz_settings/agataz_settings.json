@@ -6,15 +6,15 @@
  "engine": "InnoDB",
  "field_order": [
   "ceo",
-  "trader_name",
   "column_break_cohc",
   "finance_dept",
   "invoicing_dept",
   "remarks_section",
   "remarks",
   "reference_number_section",
-  "regerance_number_start",
-  "reference_count"
+  "reference_number_start",
+  "reference_count",
+  "last_reference_year"
  ],
  "fields": [
   {
@@ -31,11 +31,6 @@
    "fieldname": "ceo",
    "fieldtype": "Data",
    "label": "CEO"
-  },
-  {
-   "fieldname": "trader_name",
-   "fieldtype": "Data",
-   "label": "Trader Name"
   },
   {
    "fieldname": "column_break_cohc",
@@ -57,22 +52,28 @@
    "label": "Reference Number "
   },
   {
-   "fieldname": "regerance_number_start",
-   "fieldtype": "Int",
-   "label": "Regerance Number Start"
+   "fieldname": "reference_number_start",
+   "fieldtype": "Data",
+   "label": "Reference Number Start"
   },
   {
    "fieldname": "reference_count",
-   "fieldtype": "Int",
+   "fieldtype": "Date",
    "hidden": 1,
-   "label": "reference count "
+   "label": "reference count"
+  },
+  {
+   "fieldname": "last_reference_year",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "last_reference_year"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "issingle": 1,
  "links": [],
- "modified": "2025-05-06 22:52:09.010667",
+ "modified": "2025-05-13 17:50:46.427224",
  "modified_by": "Administrator",
  "module": "Dev Agataz",
  "name": "Agataz Settings",
@@ -89,6 +90,7 @@
    "write": 1
   }
  ],
+ "row_format": "Dynamic",
  "sort_field": "modified",
  "sort_order": "DESC",
  "states": []

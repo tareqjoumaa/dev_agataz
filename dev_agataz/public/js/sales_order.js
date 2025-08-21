@@ -12,18 +12,36 @@ frappe.ui.form.on('Sales Order', {
             frm.set_value('custom_flag', doc.flag);
         });
     },
-    after_save: function(frm) {
-        if (!frm.doc.custom_reference_number) {
+    custom_category_: function(frm) {
+        if (frm.doc.custom_reference_number && frm.doc.custom_category_) {
             frappe.call({
-                method: "dev_agataz.doc_event.agataz.generate_reference_number",
+                method: "dev_agataz.doc_event.agataz.update_reference_number",
                 args: {
-                    sales_order: frm.doc.name
+                    category: frm.doc.custom_category_,
+                    reference_number: frm.doc.custom_reference_number
                 },
                 callback: function(r) {
                     if (r.message) {
-
                         frm.set_value("custom_reference_number", r.message);
-                        frm.save();  // Optional: save again to persist the number
+                        frm.refresh_field('custom_reference_number')
+                    }
+                }
+            });
+        }
+
+        if (!frm.doc.custom_reference_number && frm.doc.custom_category_) {
+            frappe.call({
+                method: "dev_agataz.doc_event.agataz.generate_reference_number",
+                args: {
+                    category: frm.doc.custom_category_
+                },
+                callback: function(r) {
+                    if (r.message) {
+                        console.log(r.message)
+                        frm.set_value("custom_reference_number", r.message);
+                        frm.refresh_field('custom_reference_number')
+
+
                     }
                 }
             });

@@ -18,13 +18,12 @@ frappe.ui.form.on('Request for Quotation', {
     },
 
     generate_rfq_summary: function(frm) {
-        let summary = `Hello,
-I need a quotation for the below:
-\tIMO: ${frm.doc.custom_vessel || ''}
-\tVessel: ${frm.doc.custom_vessel_name || ''}
-\tFlag: ${frm.doc.custom_flag || ''}
-\tPort: ${frm.doc.custom_port || ''}
-\tETA: ${frm.doc.custom_eta ? frm.doc.custom_eta.toString() : ''}
+        let summary = `Good Day,
+Kindly send your best available price for the following:
+Vessel: ${frm.doc.custom_vessel_name || ''}
+IMO: ${frm.doc.custom_vessel || ''}
+Port: ${frm.doc.custom_port || ''}
+ETA: ${frm.doc.custom_eta ? frm.doc.custom_eta.toString() : ''}
 Items and Quantities Example:\n`;
 
         if (frm.doc.items && frm.doc.items.length > 0) {
@@ -32,6 +31,10 @@ Items and Quantities Example:\n`;
                 summary += `\t${item.qty} ${item.uom} ${item.item_name}\n`;
             });
         }
+        
+    summary += `\nAgent Note: ${frm.doc.custom_agent_notes || ''}
+Remarks: ${frm.doc.custom_remarks || ''}
+Thank you in advance.`;
 
         frm.set_value('custom_rfq_summary', summary);
     }
